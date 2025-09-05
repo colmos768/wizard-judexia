@@ -1,0 +1,26 @@
+Endpoint                     Methods    Rule                                
+---------------------------  ---------  ------------------------------------
+admin_force_logout           GET        /admin/force_logout                 
+admin_home                   GET        /admin                              
+admin_toggle                 GET        /admin/toggle                       
+api_categorias_list          GET        /api/categorias                     
+api_categorias_new           POST       /api/categorias                     
+api_plantillas_upload        POST       /api/plantillas/upload              
+categoria_view               GET        /categoria/<cat>                    
+categorias                   GET        /categorias                         
+categorias_crear             POST       /categorias/crear                   
+categorias_eliminar          POST       /categorias/eliminar                
+categorias_renombrar_in_cat  POST       /categorias/renombrar               
+dashboard                    GET        /dashboard                          
+debug_login                  POST       /debug/login                        
+download_doc                 GET        /plantillas/download/<path:filename>
+healthz                      GET        /healthz                            
+home                         GET        /                                   
+index                        GET        /                                   
+ingresar                     POST       /ingresar                           
+login                        GET, POST  /login                              
+logout                       GET        /logout                             
+plantillas.listar            GET        /plantillas/                        
+plantillas.usar              GET, POST  /plantillas/usar/<path:filename>    
+static                       GET        /static/<path:filename>             
+whoami                       GET        /me                                 

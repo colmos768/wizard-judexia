@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categorías · Judexia Wizard</title>
+  <link rel="stylesheet" href="/static/judexia.css">
+  <style>.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}</style>
+</head><body>
+  <div class="container" style="max-width:1000px;margin:24px auto;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <h1 style="margin:0">Categorías</h1>
+      <a href="/plantillas/" class="btn btn-primary" style="margin-left:auto">Inicio</a>
+    </div>
+
+    <div class="card" style="padding:16px">
+      <div class="grid">
+        <form action="/categorias/crear" method="post" class="card" style="padding:14px">
+          <div style="font-weight:700;margin-bottom:6px">Crear nueva</div>
+          <input name="name" required placeholder="Ej.: Familia" class="input">
+          <button class="btn btn-primary" style="margin-top:8px">Crear</button>
+        </form>
+
+        <form action="/categorias/renombrar" method="post" class="card" style="padding:14px">
+          <div style="font-weight:700;margin-bottom:6px">Renombrar</div>
+          <input name="old" required placeholder="Nombre actual" class="input" style="margin-bottom:8px">
+          <input name="new" required placeholder="Nuevo nombre" class="input">
+          <button class="btn btn-primary" style="margin-top:8px">Renombrar</button>
+        </form>
+
+        <form action="/categorias/eliminar" method="post" class="card" style="padding:14px">
+          <div style="font-weight:700;margin-bottom:6px">Eliminar</div>
+          <input name="name" required placeholder="Nombre (solo si está vacía)" class="input">
+          <button class="btn btn-primary" style="margin-top:8px">Eliminar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body></html>

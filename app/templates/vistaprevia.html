@@ -1,0 +1,105 @@
+<!doctype html><html lang="es"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vista previa · Judexia Wizard</title>
+  <link rel="stylesheet" href="/static/judexia.css">
+  <style>
+    .topbar{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:16px 0}
+    .btn-ghost{background:#fff;border:1px solid rgba(0,0,0,.08)}
+  </style>
+</head><body>
+  <div class="container" style="max-width:1000px;margin:24px auto;">
+    <div class="topbar">
+      <div style="display:flex;gap:8px;align-items:center;margin:12px 0;"><div class="jw-actions" style="display:flex;gap:10px;align-items:center;margin:18px 0;">
+  <div class="jw-actions" style="display:flex;gap:10px;align-items:center;margin:18px 0;">
+  <a href="/plantillas/" class="btn btn-ghost">Volver</a>
+  <input id="download-name" type="text" placeholder="Nombre opcional..." style="padding:8px 12px;border-radius:10px;border:1px solid #d0d5dd">
+  
+</div>
+  </div>
+  </div>
+      </div>
+
+    <div class="card" style="padding:20px">
+      <h2 style="margin-top:0">Vista previa: {{ (filename or doc_filename) }}</h2>
+      <div class="doc-preview">
+        {{ content|safe }}
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  var b=document.getElementById('download-btn');
+  var i=document.getElementById('download-name');
+  if(!b||!i) return;
+  b.addEventListener('click',function(e){
+    var v=(i.value||'').trim();
+    if(v){
+      e.preventDefault();
+      var url=this.href+(this.href.indexOf('?')>-1?'&':'?')+'rename='+encodeURIComponent(v.endsWith('.docx')?v:(v+'.docx'));
+      window.location.href=url;
+    }
+  });
+})();
+</script>
+<div class="mt-4" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+  <form method="post" action="{{ request.path.replace('previa','generar').replace('vistaprevia','generar').replace('preview','generar') }}">
+    <input type="text" name="output_name" placeholder="Opcional: nuevo nombre .docx"
+           style="padding:8px 10px;border:1px solid #ddd;border-radius:10px;min-width:260px" />
+    
+  
+    <button type="submit" class="btn-lila" name="download" value="1">Descargar DOCX</button>
+  </form>
+  <a href="{{ request.referrer or url_for('plantillas.listar') }}" class="btn-ghost">Volver</a>
+<button type="button" class="btn-lila" id="jw_dl_btn">Descargar DOCX</button>
+</div>
+<div id="jw-download-wrap" class="mt-4" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+  <!-- Form forzado de descarga: toma el archivo actual y postea a /generar/... -->
+  <form id="downloadForm" method="post" action="{{ request.path.replace('previa','generar').replace('vistaprevia','generar').replace('preview','generar') }}">
+    <input type="hidden" name="output_name" id="jw_hidden_output_name" />
+    <button type="submit" class="btn-lila">Descargar DOCX</button>
+  </form>
+  <a href="{{ request.referrer or url_for('plantillas.listar') }}" class="btn-ghost">Volver</a>
+</div>
+<script>
+// Sin dependencias: sincroniza el input visible (si existe) con el hidden del form
+(function(){
+  function sync(){
+    var visible = document.querySelector('input[name="output_name"]');
+    var hidden  = document.getElementById('jw_hidden_output_name');
+    if (visible && hidden) hidden.value = visible.value || "";
+  }
+  document.addEventListener('input', function(e){ if(e.target && e.target.name==='output_name'){ sync(); } });
+  document.addEventListener('DOMContentLoaded', sync);
+})();
+</script>
+</body></html>
+
+<script>
+(function(){
+  function targetPath(){
+    return location.pathname
+      .replace('previa','generar')
+      .replace('vistaprevia','generar')
+      .replace('preview','generar');
+  }
+  function currentName(){
+    var v = document.querySelector('input[name="output_name"]');
+    return v ? (v.value || "") : "";
+  }
+  function jw_download_submit(){
+    var form = document.createElement('form');
+    form.method = 'post';
+    form.action = targetPath();
+    var h = document.createElement('input');
+    h.type = 'hidden';
+    h.name = 'output_name';
+    h.value = currentName();
+    form.appendChild(h);
+    document.body.appendChild(form);
+    form.submit();
+  }
+  var btn = document.getElementById('jw_dl_btn');
+  if (btn) btn.addEventListener('click', jw_download_submit);
+})();
+</script>

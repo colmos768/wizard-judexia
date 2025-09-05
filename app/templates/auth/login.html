@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <img class="login-hero-logo" src="/static/logo.png" alt="Judexia">
+  <div class="card login-card">
+    <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:8px;">
+      <div style="font-weight:800;font-size:18px;">JUDEXIA</div>
+      <div class="text-muted">Ingreso</div>
+    </div>
+
+    {% if error %}
+      <div style="background:#fee2e2;border:1px solid #ef4444;color:#991b1b;border-radius:12px;padding:10px 12px;margin:8px 0;">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <form method="POST" action="/login">
+      <label class="label" for="username">Usuario</label>
+      <input class="input" id="username" name="username" autocomplete="username" required autofocus>
+
+      <label class="label" for="password" style="margin-top:12px;">Contraseña</label>
+      <div class="input-with-toggle">
+        <input class="input input-has-toggle" id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="button" id="togglePwd" class="icon-eye" aria-label="Mostrar contraseña">👁️</button>
+      </div>
+
+      <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px;">Ingresar</button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var btn=document.getElementById('togglePwd');
+  var input=document.getElementById('password');
+  if(btn&&input){
+    btn.addEventListener('click', function(){
+      var show=input.type==='password';
+      input.type= show ? 'text':'password';
+      btn.textContent = show ? '🙈' : '👁️';
+      btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    });
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<h3>Usar: {{ filename }}</h3>
+<form method="post" action="{{ url_for('plantillas.generar', filename=filename) }}">
+  <div class="row">
+    {% for k in keys %}
+      <div class="col-md-6 mb-2">
+        <label class="form-label">{{ k.token }}</label>
+        <input name="{{ k.input }}" class="form-control" placeholder="Ingrese {{ k.token }}">
+      </div>
+    {% endfor %}
+  </div>
+  {% if not keys %}<div class="alert alert-info">No se detectaron placeholders. Puedes generar igual.</div>{% endif %}
+  <button class="btn btn-primary">Generar DOCX</button>
+  <a class="btn btn-secondary" href="{{ url_for('plantillas.index') }}">Volver</a>
+</form>
+{% endblock %}

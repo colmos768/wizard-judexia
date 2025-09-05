@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categorías · Judexia Wizard</title>
+  <link rel="stylesheet" href="/static/judexia.css">
+  <script defer src="/static/judexia.js"></script>
+  <style>
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .muted{opacity:.7}
+    .icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#eef;}
+  </style>
+</head><body>
+  <div class="container" style="max-width:1100px;margin:24px auto;">
+    <h1 style="margin:0 0 12px">Categorías</h1>
+
+    <!-- Gestión inline -->
+    <div class="card" style="padding:16px;margin-bottom:18px">
+      <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <form action="/categorias/crear" method="post" class="card" style="padding:12px">
+          <div style="font-weight:700;margin-bottom:6px">Crear categoría</div>
+          <input name="name" required placeholder="Ej.: Familia" class="input">
+          <button class="btn btn-primary" style="margin-top:8px">Crear</button>
+        </form>
+
+        <form action="/categorias/renombrar" method="post" class="card" style="padding:12px">
+          <div style="font-weight:700;margin-bottom:6px">Renombrar</div>
+          <input name="old" required placeholder="Nombre actual" class="input">
+          <input name="new" required placeholder="Nuevo nombre" class="input" style="margin-top:6px">
+          <button class="btn" style="margin-top:8px">Renombrar</button>
+        </form>
+
+        <form action="/categorias/eliminar" method="post" class="card" style="padding:12px">
+          <div style="font-weight:700;margin-bottom:6px">Eliminar (si está vacía)</div>
+          <input name="name" required placeholder="Nombre a eliminar" class="input">
+          <button class="btn" style="margin-top:8px">Eliminar</button>
+          <div class="muted" style="margin-top:6px">* Solo elimina si no tiene .docx</div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tarjetas de categorías -->
+    {% if not cats %}
+      <div class="card" style="padding:16px">No hay categorías por el momento.</div>
+    {% else %}
+      <div class="grid">
+        {% for c in cats %}
+        <a class="card" href="/categoria/{{ c.name|urlencode }}" style="padding:16px;text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px">
+          <div class="icon">
+            {% set k = c.name.lower() %}
+            {% if 'famil' in k %}👨‍👩‍👧{% elif 'civil' in k %}⚖️{% elif 'labor' in k %}🧳{% elif 'contrat' in k %}📄{% elif 'escrit' in k %}✍️{% else %}📁{% endif %}
+          </div>
+          <div style="flex:1">
+            <div style="font-weight:700">{{ c.name }}</div>
+            <div class="muted">{{ c.count }} plantilla(s)</div>
+          </div>
+          <div><span class="btn">Abrir</span></div>
+        </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</body></html>

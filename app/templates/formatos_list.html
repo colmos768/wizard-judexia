@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8">
+<h1>Formatos: {{ cat|capitalize }}</h1>
+<p><a href="{{ url_for('formatos.home') }}">← Volver</a> · <a href="{{ url_for('formatos.upload') }}">➕ Subir</a></p>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>Archivo</th><th>Acción</th></tr>
+  {% for f in files %}
+  <tr>
+    <td>{{ f }}</td>
+    <td><a href="{{ url_for('static', filename='formatos/' ~ cat ~ '/' ~ f) }}" download>Descargar DOCX</a></td>
+  </tr>
+  {% endfor %}
+</table>

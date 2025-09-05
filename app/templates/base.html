@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Judexia Wizard{% endblock %}</title>
+  <link rel="stylesheet" href="/static/judexia.css">
+</head>
+<body>
+
+<header class="jx-topbar">
+  <div class="jx-topbar-inner">
+    <div class="jx-brand">
+      <img src="/static/logo.png" alt="Judexia"/>
+      <span>Judexia Wizard</span>
+    </div>
+    <div class="jx-actions">
+      {% set on_login = request.path.startswith('/login') %}
+      {% if (session.get('user') or session.get('username')) and not on_login %}
+        <a class="btn btn-ghost" href="/">Inicio</a>
+        <a class="btn btn-primary" href="/logout">Cerrar sesión</a>
+      {% elif not on_login %}
+        <a class="btn btn-primary" href="/login">Iniciar sesión</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+  <script src="/static/judexia.js"></script>
+</html>

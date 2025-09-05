@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8">
+<h1>Subir formatos (.docx con placeholders)</h1>
+<form method="post" enctype="multipart/form-data">
+  <label>Categoría:</label>
+  <select name="cat">{% for c in cats %}<option value="{{c}}">{{c|capitalize}}</option>{% endfor %}</select>
+  <br><br>
+  <input type="file" name="files" multiple accept=".docx">
+  <br><br>
+  <button type="submit">Subir y validar</button>
+</form>
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}
+  <hr>
+  {% for cat,msg in msgs %}
+    <div style="margin:6px 0;color:{% if cat=='error'%}red{% elif cat=='warning'%}#b58900{% else %}green{% endif %}">{{ msg }}</div>
+  {% endfor %}
+  {% endif %}
+{% endwith %}
+<p><a href="{{ url_for('formatos.home') }}">← Volver</a></p>

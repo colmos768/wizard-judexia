@@ -1,0 +1,13 @@
+from flask import Flask
+
+def create_app():
+    app = Flask(__name__)
+    app.config.update(
+        SECRET_KEY="judexia-dev-secret"
+    )
+
+    @app.route("/")
+    def index():
+        return "Bienvenido a Judexia Wizard"
+
+    return app

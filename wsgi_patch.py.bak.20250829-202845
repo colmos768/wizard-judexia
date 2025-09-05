@@ -1,0 +1,34 @@
+import importlib, os
+from flask import Flask
+
+def load_app():
+    for target in ("app.app:create_app","app.app:app","app:create_app","app:app"):
+        mod, attr = target.split(":")
+        try:
+            m = importlib.import_module(mod)
+        except Exception:
+            continue
+        obj = getattr(m, attr, None)
+        if callable(obj):
+            try:
+                a = obj()
+                if isinstance(a, Flask):
+                    return a
+            except Exception:
+                pass
+        if isinstance(obj, Flask):
+            return obj
+    raise RuntimeError("No pude localizar la app Flask.")
+
+app = load_app()
+
+# registra el formulario 'usar' si está disponible
+try:
+    from app.patch_usar import bp as patch_bp
+    app.register_blueprint(patch_bp)
+except Exception as e:
+    print("WARN patch_plantillas:", e)
+
+@app.get("/__healthz")
+def __healthz():
+    return "ok", 200

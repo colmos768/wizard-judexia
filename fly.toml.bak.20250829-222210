@@ -1,0 +1,22 @@
+app = "judexia-wizard-web"
+primary_region = "scl"
+
+[env]
+  PORT = "8080"
+  PLANTILLAS_DIR = "/app/plantillas"
+
+[http_service]
+  internal_port = 8080
+  processes = ["app"]
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  force_https = true
+
+[processes]
+  app = "gunicorn -w 1 -k gthread --threads 4 --timeout 120 --access-logfile - -b 0.0.0.0:8080 'app.app:app'"
+  app = "gunicorn -w 1 -k gthread --threads 4 --timeout 120 -b 0.0.0.0:8080 'app.app:app'"
+
+[mounts]
+  source      = "data"         # nombre del volumen según 'fly volumes list'
+  destination = "/app/plantillas"      # debe coincidir con el de la máquina

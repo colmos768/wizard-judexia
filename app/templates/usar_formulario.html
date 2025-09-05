@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>judexia_wizard — {{ name }}</title>
+<link rel="stylesheet" href="/static/judexia.css">
+<style>
+ body{max-width:860px;margin:24px auto;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+ .grid{display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:12px}
+ label{display:block}label div{font-weight:600;margin-bottom:4px}
+ input{width:100%;padding:8px;border-radius:8px;border:1px solid #ddd}
+ .actions{margin-top:16px;display:flex;gap:10px;align-items:center}
+ button{padding:10px 16px;border-radius:10px;border:0;background:#6c5ce7;color:#fff;cursor:pointer}
+ .ghost{background:#f0f0ff;color:#333}
+ a{margin-left:12px}
+</style>
+</head><body>
+<h2>Documento: {{ name }}</h2>
+{% if placeholders|length == 0 %}
+  <p>No se detectaron placeholders {{ '{{...}}' }}. Puedes <a href="?raw=1">abrir el DOCX</a>.</p>
+{% else %}
+<form method="post" id="usar-form">
+  <div class="grid">
+    {% for k in placeholders %}
+      <label><div>{{ k }}</div><input name="{{ k }}" /></label>
+    {% endfor %}
+  </div>
+  <div class="actions">
+    <button type="submit">Generar DOCX</button>
+    <button type="submit" name="preview" value="1" formtarget="_blank" class="ghost">Vista previa</button>
+    <a href="/plantillas/">Volver</a>
+  </div>
+</form>
+{% endif %}
+</body></html>

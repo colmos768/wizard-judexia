@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Judexia Wizard</title>
+  <link rel="stylesheet" href="/static/judexia.css">
+  <script defer src="/static/judexia.js"></script>
+  <style>
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .muted{opacity:.7}
+    .icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#eef;}
+  </style>
+</head><body>
+  <div class="container" style="max-width:1100px;margin:24px auto;">
+    <h1 style="margin:0 0 12px">Plantillas</h1>
+
+    <!-- Botón Administrar -->
+    <div class="card" style="margin:12px 0 20px;padding:16px;display:flex;align-items:center;gap:16px">
+      <div style="font-weight:700;font-size:1.1rem;">Gestión de categorías</div>
+      <a href="/categorias" class="btn btn-primary" style="margin-left:auto">Administrar</a>
+    </div>
+
+    <!-- Tarjetas de categorías -->
+    <h2 style="margin:0 0 12px">Categorías</h2>
+    {% if not cats %}
+      <div class="card" style="padding:16px">No hay categorías por el momento.</div>
+    {% else %}
+      <div class="grid">
+        {% for c in cats %}
+        <a class="card" href="/categoria/{{ c.name|urlencode }}" style="padding:16px;text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px">
+          <div class="icon">
+            {% set k = c.name.lower() %}
+            {% if 'famil' in k %}👨‍👩‍👧{% elif 'civil' in k %}⚖️{% elif 'labor' in k %}🧳{% elif 'penal' in k %}🚨{% elif 'contrat' in k %}📄{% elif 'escrit' in k %}✍️{% else %}📁{% endif %}
+          </div>
+          <div style="flex:1">
+            <div style="font-weight:700">{{ c.name }}</div>
+            <div class="muted">{{ c.count }} plantilla(s)</div>
+          </div>
+          <div><span class="btn">Abrir</span></div>
+        </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</body></html>

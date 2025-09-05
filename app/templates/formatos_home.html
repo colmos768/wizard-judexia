@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8">
+<h1>Formatos por categoría</h1>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px">
+  {% for c in cats %}
+  <a href="{{ url_for('formatos.list_by_cat', cat=c) }}" style="display:block;padding:16px;border-radius:16px;background:#0b1220;color:#fff;text-decoration:none;border:1px solid #223">
+    <h3 style="margin:0 0 8px">{{ c|capitalize }}</h3>
+    <p style="margin:0;opacity:.8">Ver y descargar formatos .docx</p>
+  </a>
+  {% endfor %}
+</div>
+<p style="margin-top:16px"><a href="{{ url_for('formatos.upload') }}">➕ Subir nuevos formatos</a></p>

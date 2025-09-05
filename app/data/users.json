@@ -1,0 +1,31 @@
+{
+  "admin@judexia.cl": {
+    "password_hash": "scrypt:32768:8:1$EPx4QnbLXYFNEzcL$2f38da93425e64d6d256f7c9ec959cfa0b96168a67314366201a346ecfc92f19f5476bf115339675f82eaaadc6e9fd780d88dc0cd8439782d423f3c387f2be52",
+    "role": "admin",
+    "enabled": true,
+    "session_token": null
+  },
+  "tester1@judexia.cl": {
+    "password_hash": "scrypt:32768:8:1$oObGEmGYTcfbno63$15162b58a11e2544ae23d8453082799c425084b43c1e2fb401d20744286c0a134b76044cf987a99385aae929dc62dc79e8589ddf789838e0b52e085cc92453e4",
+    "role": "tester",
+    "enabled": true,
+    "session_token": null
+  },
+  "tester2@judexia.cl": {
+    "password_hash": "scrypt:32768:8:1$E6H0dbWurrsgWI0V$3068d53a2fceda39c74777452bf6e67f89d165d944f6dc60f4fc889afb7b5b0a24cbaf11cd1110cdf55f9b1e7074378712bf599d00065b1dcf90eafa90adc6d1",
+    "role": "tester",
+    "enabled": true,
+    "session_token": null
+  },
+  "tester3@judexia.cl": {
+    "password_hash": "scrypt:32768:8:1$SPKuU86HPNJ69kfm$b54ae1ded398ee9e41f84150521b6697136683186e28fc98ba25f0a9dc7fdc290f7ad55f8aab6cc1b858545c3550f563f33554aba5233ec329c7a62afcda9829",
+    "role": "tester",
+    "enabled": true,
+    "session_token": null
+  },
+  "admin@example.com": {
+    "role": "admin",
+    "enabled": true,
+    "session_token": "5830aad01625b083e065c1dca6dbc171"
+  }
+}

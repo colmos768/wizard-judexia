@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Plantillas (.docx){% endblock %}
+{% block content %}
+
+{% macro pretty(name) -%}
+  {{ name.replace('_TEMPLATE','').replace('_FINAL','').replace('.docx','').replace('_',' ') | trim | title }}
+{%- endmacro %}
+
+{% macro icon_for(name) -%}
+  {% set n = name.lower() %}
+  {% if 'interdiccion' in n %}
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l7 7-7 7-7-7 7-7zm-4.5 7L12 13.5 16.5 9 12 4.5 7.5 9zM5 20h14v2H5z"/></svg>
+  {% elif 'alimentos' in n %}
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 2h2v9a2 2 0 0 1-2 2H6V2h1zm9 0h2v9h-1a2 2 0 0 1-2-2V2zm-5 0h2v9h-2zM4 15h16v2H4v-2zm2 4h12v2H6v-2z"/></svg>
+  {% elif 'cambio' in n or 'nombre' in n %}
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a4 4 0 110 8 4 4 0 010-8zm-7 17a7 7 0 0114 0v1H5v-1z"/></svg>
+  {% else %}
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5z"/></svg>
+  {% endif %}
+{%- endmacro %}
+
+<div class="wrap">
+  <div class="header">
+    <h1>Plantillas</h1>
+    <input id="filtro" type="search" placeholder="Buscar plantilla…"/>
+  </div>
+
+  {% if archivos %}
+    <div id="cards" class="cards">
+      {% for f in archivos %}
+      <div class="card" data-name="{{ f|lower }}">
+        <div class="icon">{{ icon_for(f) }}</div>
+        <div class="info">
+          <div class="title">{{ pretty(f) }}</div>
+          <div class="meta"><span class="badge">DOCX</span> <code class="file">{{ f }}</code></div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/plantillas/usar/{{ f }}">Usar</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No hay archivos .docx en <code>plantillas/</code>.</p>
+  {% endif %}
+</div>
+
+<style>
+  :root{
+    --navy:#0f2236; --blue:#2c64ff; --blue2:#69a6ff;
+    --text:#0b1321; --muted:#5d6b82;
+    --card-border:rgba(44,100,255,.18);
+    --card-bg:rgba(255,255,255,.78);
+  }
+  .wrap{max-width:1100px;margin:28px auto;padding:0 18px;color:var(--text)}
+  .header{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .header h1{font-size:28px;margin:0}
+  #filtro{
+    min-width:280px;padding:12px 14px;border:1px solid rgba(44,100,255,.22);border-radius:12px;
+    background:#fff; outline:none; transition:.15s box-shadow,.15s border-color;
+  }
+  #filtro:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(44,100,255,.15)}
+  .cards{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    display:flex;align-items:center;gap:16px;
+    border:1px solid var(--card-border); border-radius:16px;
+    background:var(--card-bg); backdrop-filter:blur(6px);
+    padding:16px 18px; transition:.18s transform,.18s box-shadow,.18s border-color;
+    box-shadow:0 10px 26px rgba(2,6,23,.06), 0 6px 16px rgba(44,100,255,.10);
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 34px rgba(2,6,23,.08), 0 10px 26px rgba(44,100,255,.16);
+    border-color:rgba(44,100,255,.32);
+  }
+  .icon{
+    width:48px;height:48px;border-radius:14px;flex:0 0 48px;
+    background:linear-gradient(180deg, rgba(44,100,255,.18), rgba(44,100,255,.06));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:inset 0 0 0 1px rgba(44,100,255,.22), 0 6px 14px rgba(44,100,255,.20);
+  }
+  .icon svg{fill:var(--blue)}
+  .info{flex:1 1 auto;min-width:0}
+  .title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;margin-top:6px}
+  .badge{font-size:11px;background:#eef3ff;border:1px solid rgba(44,100,255,.2);border-radius:999px;padding:2px 8px}
+  .file{opacity:.9;color:#9b59ff}
+  .actions{flex:0 0 auto}
+  .btn{
+    display:inline-block;padding:10px 14px;border-radius:12px;border:0;
+    background:linear-gradient(90deg, var(--blue), var(--blue2));
+    color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(44,100,255,.28);
+    transition:filter .15s, transform .06s; font-weight:700
+  }
+  .btn:hover{filter:brightness(.97)}
+  .btn:active{transform:translateY(1px)}
+  @media (prefers-color-scheme: dark){
+    :root{--text:#e6edf7;--muted:#9fb0c7;--card-bg:rgba(17,24,39,.65);--card-border:rgba(105,166,255,.28)}
+    .file{color:#b18cff}
+    #filtro{background:rgba(17,24,39,.7);color:var(--text);border-color:rgba(105,166,255,.28)}
+  }
+</style>
+
+<script>
+  const input = document.getElementById('filtro');
+  const cards = document.querySelectorAll('.card');
+  input?.addEventListener('input', e => {
+    const q = e.target.value.toLowerCase().trim();
+    cards.forEach(c => c.style.display = c.dataset.name.includes(q) ? '' : 'none');
+  });
+</script>
+{% endblock %}
