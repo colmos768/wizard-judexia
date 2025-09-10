@@ -92,3 +92,139 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 /* --- end --- */
+
+// Auto-grow para textareas marcados con .auto-grow
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('textarea.auto-grow').forEach(function (t) {
+    const fit = () => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; };
+    t.addEventListener('input', fit);
+    fit();
+  });
+});
+
+// --- Fallback universal para HECHOS: input -> textarea grande ---
+document.addEventListener('DOMContentLoaded', function () {
+  // 1) Encontrar el campo HECHOS (por id o name)
+  const el = document.querySelector('input#HECHOS, input[name="HECHOS"], textarea#HECHOS, textarea[name="HECHOS"]');
+  if (!el) return;
+
+  // Si ya es textarea, solo aplicamos clases y span-2
+  const ensureSpan2 = (node) => {
+    const wrap = node.closest('.field') || node.parentElement;
+    if (wrap) { wrap.classList.add('span-2'); }
+  };
+
+  if (el.tagName.toLowerCase() === 'textarea') {
+    el.classList.add('textarea-lg','auto-grow');
+    ensureSpan2(el);
+  } else {
+    // Reemplazar input por textarea
+    const ta = document.createElement('textarea');
+    ta.id = el.id || 'HECHOS';
+    ta.name = el.name || 'HECHOS';
+    ta.rows = 10;
+    ta.placeholder = el.getAttribute('placeholder') || 'Escriba los hechos';
+    ta.className = 'textarea-lg auto-grow';
+    ta.value = el.value || '';
+
+    el.parentNode.replaceChild(ta, el);
+    ensureSpan2(ta);
+  }
+
+  // Auto-grow
+  document.querySelectorAll('textarea.auto-grow').forEach(function (t) {
+    const fit = () => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; };
+    t.addEventListener('input', fit);
+    fit();
+  });
+});
+
+// --- Refuerzo: convertir HECHOS por label si el name/id no coincide ---
+document.addEventListener('DOMContentLoaded', function () {
+  // A) Por name/id directo (ya lo teníamos)
+  const byName = document.querySelector('input#HECHOS, input[name="HECHOS"], textarea#HECHOS, textarea[name="HECHOS"]');
+
+  // B) Por label (texto "HECHOS") -> siguiente input en el mismo contenedor
+  let target = byName;
+  if (!target) {
+    const labels = Array.from(document.querySelectorAll('label'));
+    const match = labels.find(l => (l.textContent || '').trim().toUpperCase() === 'HECHOS');
+    if (match) {
+      // busca input/textarea en el mismo bloque .field o como siguiente hermano
+      const block = match.closest('.field') || match.parentElement;
+      if (block) {
+        target = block.querySelector('input, textarea');
+      }
+    }
+  }
+  if (!target) return;
+
+  const ensureSpan2 = (node) => {
+    const wrap = node.closest('.field') || node.parentElement;
+    if (wrap) wrap.classList.add('span-2');
+  };
+
+  // Si ya es textarea, solo clases
+  if (target.tagName.toLowerCase() === 'textarea') {
+    target.classList.add('textarea-lg','auto-grow');
+    ensureSpan2(target);
+  } else {
+    // Reemplazar input por textarea
+    const ta = document.createElement('textarea');
+    ta.id = target.id || 'HECHOS';
+    ta.name = target.name || 'HECHOS';
+    ta.rows = 10;
+    ta.placeholder = target.getAttribute('placeholder') || 'Escriba los hechos';
+    ta.className = 'textarea-lg auto-grow';
+    ta.value = target.value || '';
+    target.parentNode.replaceChild(ta, target);
+    ensureSpan2(ta);
+    target = ta;
+  }
+
+  // Auto-grow
+  const fit = (t) => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; };
+  document.querySelectorAll('textarea.auto-grow').forEach(t => { t.addEventListener('input', () => fit(t)); fit(t); });
+});
+
+// --- Patch universal para HECHOS ---
+document.addEventListener('DOMContentLoaded', function () {
+  // Buscar campo por name/id
+  let el = document.querySelector('input#HECHOS, input[name="HECHOS"], textarea#HECHOS, textarea[name="HECHOS"]');
+
+  // Si no aparece, buscar por label "HECHOS"
+  if (!el) {
+    const labels = Array.from(document.querySelectorAll('label'));
+    const match = labels.find(l => (l.textContent || '').trim().toUpperCase() === 'HECHOS');
+    if (match) {
+      const block = match.closest('.field') || match.parentElement;
+      if (block) el = block.querySelector('input, textarea');
+    }
+  }
+  if (!el) return;
+
+  const ensureSpan2 = (node) => {
+    const wrap = node.closest('.field') || node.parentElement;
+    if (wrap) wrap.classList.add('span-2');
+  };
+
+  if (el.tagName.toLowerCase() === 'textarea') {
+    el.classList.add('textarea-lg','auto-grow');
+    ensureSpan2(el);
+  } else {
+    const ta = document.createElement('textarea');
+    ta.id = el.id || 'HECHOS';
+    ta.name = el.name || 'HECHOS';
+    ta.rows = 10;
+    ta.placeholder = el.getAttribute('placeholder') || 'Escriba los hechos';
+    ta.className = 'textarea-lg auto-grow';
+    ta.value = el.value || '';
+    el.parentNode.replaceChild(ta, el);
+    ensureSpan2(ta);
+    el = ta;
+  }
+
+  // Auto-grow
+  const fit = (t) => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; };
+  document.querySelectorAll('textarea.auto-grow').forEach(t => { t.addEventListener('input', () => fit(t)); fit(t); });
+});

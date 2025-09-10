@@ -176,3 +176,110 @@ a[href="/logout"]{position:fixed;top:12px;right:12px;z-index:9999;padding:.5rem 
   position: static !important; width: auto !important; height: auto !important;
   clip: auto !important; white-space: normal !important; overflow: visible !important;
 }
+
+/* === Campo HECHOS === */
+.field--span2 { grid-column: 1 / -1; }
+.textarea-lg {
+  min-height: 220px;
+  line-height: 1.5;
+  resize: vertical;
+  padding: 10px 12px;
+  width: 100%;
+}
+.textarea-lg::placeholder { color: #9aa4b2; }
+
+/* === Campo HECHOS (ajustes finales) === */
+/* Tu template usa "field span-2", no field--span2 */
+.field.span-2 { grid-column: 1 / -1; width: 100%; }
+.field.span-2 textarea { width: 100%; }
+
+/* Tamaño cómodo y redimensionable */
+.textarea-lg {
+  min-height: 220px;
+  line-height: 1.5;
+  resize: vertical;
+  padding: 10px 12px;
+  width: 100%;
+}
+.textarea-lg::placeholder { color: #9aa4b2; }
+
+/* === Layout de campos (grid + fallback flex) === */
+.form-grid, .fields, .form-fields, .fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 860px) {
+  .form-grid, .fields, .form-fields, .fields-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Si el template está con flex-wrap, aseguramos fallback */
+.fields, .form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.field { flex: 1 1 45%; min-width: 260px; }
+.field.span-2 { flex: 0 0 100%; }
+
+/* Asegurar que el textarea llene el ancho */
+.field textarea { width: 100%; }
+
+/* (Ya tenías) tamaño cómodo del textarea */
+.textarea-lg {
+  min-height: 220px;
+  line-height: 1.5;
+  resize: vertical;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+/* === Layout agnóstico (funciona con o sin grid/flex) === */
+form .field {
+  display: inline-block;
+  width: calc(50% - 10px);
+  vertical-align: top;
+  margin: 0 10px 16px 0;
+}
+form .field.span-2 {
+  display: block;
+  width: 100%;
+}
+
+/* Mobile: 1 columna */
+@media (max-width: 860px) {
+  form .field { display: block; width: 100%; margin-right: 0; }
+}
+
+/* Asegurar que el textarea llene el ancho */
+.field textarea { width: 100%; }
+
+/* Tamaño cómodo del textarea de HECHOS */
+.textarea-lg {
+  min-height: 220px;
+  line-height: 1.5;
+  resize: vertical;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+/* Refuerzo final HECHOS ancho completo */
+form .field.span-2 { display:block; width:100%; }
+form .field.span-2 textarea { width:100%; }
+
+/* HECHOS ancho completo + textarea grande */
+form .field.span-2 { display:block; width:100%; }
+form .field.span-2 textarea { width:100%; }
+.textarea-lg { min-height:220px; line-height:1.5; resize:vertical; padding:10px 12px; width:100%; }
+
+/* === HECHOS: ancho completo + textarea grande === */
+form .field.span-2 { display:block; width:100%; }
+form .field.span-2 textarea { width:100%; }
+.textarea-lg {
+  min-height: 220px;
+  line-height: 1.5;
+  resize: vertical;
+  padding: 10px 12px;
+  width: 100%;
+}
